@@ -45,7 +45,7 @@ export default function Preloader() {
             className="flex flex-col items-center"
           >
             <span className="font-display text-5xl tracking-tight text-[#ff0a0a] sm:text-6xl">
-              SHRI VARSHAN<span className="text-white">.</span>
+              SHRI VARSHAN J<span className="text-white">.</span>
             </span>
             <span className="mt-1 h-2 w-2 rounded-full bg-[#ff0a0a]" />
           </motion.div>

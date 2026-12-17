@@ -60,7 +60,7 @@ export default function Hero() {
             </div>
 
             <h1
-              className="mt-1 font-display text-[15.5vw] uppercase leading-[0.82] tracking-[-0.02em] text-[#ff0a0a] sm:text-[13vw] lg:text-[10.5rem]"
+              className="mt-1 font-display text-[13.8vw] uppercase leading-[0.82] tracking-[-0.02em] text-[#ff0a0a] sm:text-[11.5vw] lg:text-[9.5rem]"
               aria-label="Shri Varshan J"
             >
               <span className="block overflow-hidden">
@@ -70,7 +70,7 @@ export default function Hero() {
                   animate={{ y: 0 }}
                   transition={{ duration: 0.9, delay: 0.28, ease: EASE }}
                 >
-                  SHRI VARSHAN
+                  SHRI VARSHAN J
                 </motion.span>
               </span>
             </h1>

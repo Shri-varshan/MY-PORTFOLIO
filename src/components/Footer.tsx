@@ -113,8 +113,8 @@ export default function Footer() {
         {/* Giant edge-to-edge black condensed wordmark */}
         <Reveal delay={0.1} y={32}>
           <div className="overflow-hidden pb-4 pt-5 sm:pt-6">
-            <p className="select-none text-center font-display text-[16.5vw] uppercase leading-[0.8] tracking-[-0.025em] text-black sm:text-[17.5vw] sm:leading-[0.78]">
-              SHRI VARSHAN
+            <p className="select-none text-center font-display text-[14.5vw] uppercase leading-[0.8] tracking-[-0.025em] text-black sm:text-[15.5vw] sm:leading-[0.78]">
+              SHRI VARSHAN J
             </p>
           </div>
         </Reveal>

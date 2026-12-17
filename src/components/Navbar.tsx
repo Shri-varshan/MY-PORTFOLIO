@@ -52,7 +52,7 @@ export default function Navbar({ onOpenDocs }: { onOpenDocs: () => void }) {
           {/* Psycho-style condensed brand mark + red dot */}
           <a href="#home" className="group flex flex-col items-center leading-none">
             <span className="font-display text-3xl tracking-[0.02em] text-[#ff0a0a] transition-colors duration-300 group-hover:text-white sm:text-4xl">
-              VARSHAN
+              VARSHAN J
             </span>
             <span className="mt-0.5 h-1.5 w-1.5 rounded-full bg-[#ff0a0a] transition-transform duration-300 group-hover:scale-150" />
           </a>
@@ -89,7 +89,7 @@ export default function Navbar({ onOpenDocs }: { onOpenDocs: () => void }) {
           >
             <div className="mx-auto flex w-full max-w-[1440px] items-center justify-between">
               <div className="flex flex-col items-center leading-none">
-                <span className="font-display text-4xl text-black">VARSHAN</span>
+                <span className="font-display text-4xl text-black">VARSHAN J</span>
                 <span className="mt-0.5 h-1.5 w-1.5 rounded-full bg-black" />
               </div>
               <button
