@@ -21,11 +21,11 @@ export function ScrollProgressBar() {
   );
 }
 
-/** Directional slide + opacity + optional blur reveal on scroll. */
+/** Directional slide + opacity reveal — uses amount: 'some' so tall mobile blocks always trigger. */
 export function Reveal({
   children,
   delay = 0,
-  y = 40,
+  y = 28,
   x = 0,
   className = '',
 }: {
@@ -36,22 +36,22 @@ export function Reveal({
   className?: string;
 }) {
   const ref = useRef<HTMLDivElement>(null);
-  const inView = useInView(ref, { once: true, margin: '-25px' });
+  const inView = useInView(ref, { once: true, amount: 'some' });
   const reduced = useReducedMotion();
   return (
     <motion.div
       ref={ref}
       className={className}
-      initial={reduced ? { opacity: 0 } : { opacity: 0, y, x }}
+      initial={reduced ? { opacity: 1 } : { opacity: 0, y, x }}
       animate={inView ? { opacity: 1, y: 0, x: 0 } : undefined}
-      transition={{ duration: 0.85, delay, ease: EASE }}
+      transition={{ duration: 0.75, delay, ease: EASE }}
     >
       {children}
     </motion.div>
   );
 }
 
-/** Dramatic clip-path wipe reveal for framed visuals and panels. */
+/** Smooth scale + directional entrance for framed images and cards (mobile-safe, no clipPath stalls). */
 export function CurtainReveal({
   children,
   delay = 0,
@@ -64,34 +64,34 @@ export function CurtainReveal({
   className?: string;
 }) {
   const ref = useRef<HTMLDivElement>(null);
-  const inView = useInView(ref, { once: true, margin: '-25px' });
+  const inView = useInView(ref, { once: true, amount: 'some' });
   const reduced = useReducedMotion();
-  const initialClip =
+  const initialOffset =
     direction === 'up'
-      ? 'inset(100% 0% 0% 0%)'
+      ? { y: 36, x: 0 }
       : direction === 'down'
-      ? 'inset(0% 0% 100% 0%)'
+      ? { y: -36, x: 0 }
       : direction === 'left'
-      ? 'inset(0% 100% 0% 0%)'
-      : 'inset(0% 0% 0% 100%)';
+      ? { x: -28, y: 0 }
+      : { x: 28, y: 0 };
 
   return (
     <motion.div
       ref={ref}
       className={className}
-      initial={reduced ? { opacity: 0 } : { clipPath: initialClip, opacity: 0.35 }}
-      animate={inView ? { clipPath: 'inset(0% 0% 0% 0%)', opacity: 1 } : undefined}
-      transition={{ duration: 0.95, delay, ease: EASE }}
+      initial={reduced ? { opacity: 1 } : { opacity: 0, scale: 0.96, ...initialOffset }}
+      animate={inView ? { opacity: 1, scale: 1, x: 0, y: 0 } : undefined}
+      transition={{ duration: 0.85, delay, ease: EASE }}
     >
       {children}
     </motion.div>
   );
 }
 
-/** Scroll-driven vertical parallax wrapper. */
+/** Scroll-driven vertical parallax wrapper (disabled on coarse touch devices for silky mobile scrolling). */
 export function ScrollParallax({
   children,
-  offset = 60,
+  offset = 36,
   className = '',
 }: {
   children: ReactNode;
@@ -100,11 +100,13 @@ export function ScrollParallax({
 }) {
   const ref = useRef<HTMLDivElement>(null);
   const reduced = useReducedMotion();
+  const isTouch =
+    typeof window !== 'undefined' && window.matchMedia('(pointer: coarse)').matches;
   const { scrollYProgress } = useScroll({ target: ref, offset: ['start end', 'end start'] });
   const y = useTransform(scrollYProgress, [0, 1], [-offset, offset]);
   return (
     <div ref={ref} className={className}>
-      <motion.div style={reduced ? undefined : { y }}>{children}</motion.div>
+      <motion.div style={reduced || isTouch ? undefined : { y }}>{children}</motion.div>
     </div>
   );
 }
@@ -124,7 +126,7 @@ export function WordsReveal({
   accentClass?: string;
 }) {
   const ref = useRef<HTMLSpanElement>(null);
-  const inView = useInView(ref, { once: true, margin: '-50px' });
+  const inView = useInView(ref, { once: true, amount: 'some' });
   const reduced = useReducedMotion();
   const words = text.split(' ');
   return (
@@ -134,9 +136,9 @@ export function WordsReveal({
           <motion.span
             aria-hidden
             className={`inline-block ${accentWords.includes(w.replace(/[.,?]/g, '')) ? accentClass : ''}`}
-            initial={reduced ? { opacity: 0 } : { y: '115%', rotate: 1.5 }}
+            initial={reduced ? { opacity: 1 } : { y: '110%', rotate: 1 }}
             animate={inView ? { y: 0, rotate: 0, opacity: 1 } : undefined}
-            transition={{ duration: 0.8, delay: delay + i * 0.06, ease: EASE }}
+            transition={{ duration: 0.72, delay: delay + i * 0.05, ease: EASE }}
           >
             {w}
           </motion.span>
@@ -164,7 +166,7 @@ export function SectionHeading({
   const isRed = variant === 'red';
   return (
     <div className={align === 'center' ? 'text-center' : ''}>
-      <Reveal y={20}>
+      <Reveal y={16}>
         <p
           className={`font-display text-lg tracking-[0.08em] uppercase sm:text-xl ${
             isRed ? 'text-black' : 'text-[#ff0a0a]'
@@ -174,14 +176,14 @@ export function SectionHeading({
         </p>
       </Reveal>
       <h2
-        className={`mt-2 font-display text-[13vw] uppercase leading-[0.84] tracking-[-0.01em] sm:text-7xl md:text-8xl ${
+        className={`mt-2 font-display text-[12vw] uppercase leading-[0.86] tracking-[-0.01em] sm:text-7xl md:text-8xl ${
           isRed ? 'text-black' : 'text-[#ff0a0a]'
         }`}
       >
         <WordsReveal
           text={title}
           accentWords={accentWords}
-          accentClass={isRed ? 'text-white' : 'text-white'}
+          accentClass="text-white"
         />
       </h2>
     </div>

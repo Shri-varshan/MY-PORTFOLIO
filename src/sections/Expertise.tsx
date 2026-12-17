@@ -56,9 +56,9 @@ export default function Expertise() {
                     className="group relative grid w-full items-center gap-4 py-7 text-left md:grid-cols-12 md:py-9"
                   >
                     {/* Left: giant condensed crimson title + red dot on hover/open */}
-                    <div className="flex items-center gap-4 md:col-span-6">
+                    <div className="flex items-center gap-3 md:col-span-6 md:gap-4">
                       <span
-                        className={`font-display text-4xl uppercase leading-none tracking-tight transition-colors duration-300 sm:text-5xl md:text-6xl ${
+                        className={`font-display text-3xl uppercase leading-none tracking-tight transition-colors duration-300 sm:text-5xl md:text-6xl ${
                           open || hovered ? 'text-[#ff0a0a]' : 'text-[#ff0a0a]/90 group-hover:text-white'
                         }`}
                       >
@@ -116,6 +116,10 @@ export default function Expertise() {
                         transition={{ duration: 0.45, ease: EASE }}
                         className="overflow-hidden"
                       >
+                        {/* Mobile visual preview inside expanded capability */}
+                        <div className="mb-4 overflow-hidden border-[5px] border-[#ff0a0a] bg-black md:hidden">
+                          <PreviewComp />
+                        </div>
                         <div className="flex flex-wrap gap-2.5 pb-8 pt-1">
                           {group.skills.map((skill, si) => (
                             <motion.span

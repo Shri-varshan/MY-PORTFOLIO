@@ -132,18 +132,26 @@ export default function DocumentViewer({
                       <h3 className="font-display text-lg font-semibold text-ink-100">{active.title}</h3>
                       <p className="font-mono text-[10px] tracking-[0.2em] text-ink-500">{active.meta.toUpperCase()}</p>
                     </div>
-                    <div className="flex gap-3">
+                    <div className="flex flex-wrap gap-2.5 sm:gap-3">
+                      <a
+                        href={docUrl(active)}
+                        target="_blank"
+                        rel="noreferrer"
+                        className="inline-flex items-center gap-2 border border-[#ff0a0a] px-4 py-2.5 font-mono text-[11px] tracking-[0.18em] text-[#ff0a0a] transition-colors duration-300 hover:bg-[#ff0a0a] hover:text-black"
+                      >
+                        OPEN FULL
+                      </a>
                       <a
                         href={docUrl(active)}
                         download
-                        className="inline-flex items-center gap-2 bg-amber-400 px-5 py-2.5 font-mono text-[11px] tracking-[0.2em] text-ink-950 transition-colors duration-300 hover:bg-ink-100"
+                        className="inline-flex items-center gap-2 bg-[#ff0a0a] px-4 py-2.5 font-mono text-[11px] font-medium tracking-[0.18em] text-black transition-colors duration-300 hover:bg-white sm:px-5"
                       >
                         <Download size={14} />
                         DOWNLOAD
                       </a>
                       <button
                         onClick={() => setActive(null)}
-                        className="border border-ink-700 px-4 py-2.5 font-mono text-[11px] tracking-[0.2em] text-ink-300 transition-colors duration-300 hover:border-amber-400 hover:text-amber-400 lg:hidden"
+                        className="border border-zinc-700 px-4 py-2.5 font-mono text-[11px] tracking-[0.18em] text-zinc-300 transition-colors duration-300 hover:border-[#ff0a0a] hover:text-[#ff0a0a] lg:hidden"
                       >
                         BACK
                       </button>

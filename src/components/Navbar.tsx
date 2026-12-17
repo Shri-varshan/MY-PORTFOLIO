@@ -57,13 +57,13 @@ export default function Navbar({ onOpenDocs }: { onOpenDocs: () => void }) {
             <span className="mt-0.5 h-1.5 w-1.5 rounded-full bg-[#ff0a0a] transition-transform duration-300 group-hover:scale-150" />
           </a>
 
-          {/* Minimal 2-line menu trigger like the reference */}
-          <div className="flex items-center gap-5">
+          {/* Minimal 2-line menu trigger + quick resume button */}
+          <div className="flex items-center gap-4 sm:gap-5">
             <button
               onClick={onOpenDocs}
-              className="hidden font-mono text-[10px] tracking-[0.25em] text-zinc-300 transition-colors duration-300 hover:text-[#ff0a0a] sm:inline-flex sm:items-center sm:gap-2"
+              className="inline-flex items-center gap-1.5 border border-[#ff0a0a]/45 bg-black/75 px-3 py-1.5 font-mono text-[9px] tracking-[0.2em] text-zinc-200 transition-colors duration-300 hover:border-[#ff0a0a] hover:text-[#ff0a0a] sm:border-0 sm:bg-transparent sm:px-0 sm:py-0 sm:text-[10px] sm:tracking-[0.25em]"
             >
-              <FileText size={13} className="text-[#ff0a0a]" />
+              <FileText size={12} className="text-[#ff0a0a]" />
               RESUME
             </button>
             <button

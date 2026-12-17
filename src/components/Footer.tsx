@@ -90,13 +90,13 @@ export default function Footer() {
               <li>
                 <a
                   href="mailto:shrivarshanjayaprakash01@gmail.com"
-                  className="inline-flex items-center gap-3 font-display text-xl tracking-[0.02em] text-black transition-transform duration-200 hover:translate-x-2 sm:text-2xl"
+                  className="inline-flex items-center gap-3 font-display text-lg tracking-[0.02em] text-black transition-transform duration-200 hover:translate-x-2 sm:text-2xl"
                 >
                   <Mail size={18} strokeWidth={2} className="shrink-0" />
                   <span className="break-all">SHRIVARSHANJAYAPRAKASH01@GMAIL.COM</span>
                 </a>
               </li>
-              <li className="flex items-center gap-3 font-display text-2xl tracking-[0.02em] text-black">
+              <li className="flex items-center gap-3 font-display text-xl tracking-[0.02em] text-black sm:text-2xl">
                 <MapPin size={18} strokeWidth={2} className="shrink-0" />
                 TAMIL NADU, INDIA
               </li>
@@ -108,12 +108,12 @@ export default function Footer() {
         </div>
 
         {/* Thick black horizontal divider */}
-        <div className="mt-16 h-[5px] w-full bg-black" />
+        <div className="mt-12 h-[4px] w-full bg-black sm:mt-16 sm:h-[5px]" />
 
         {/* Giant edge-to-edge black condensed wordmark */}
-        <Reveal delay={0.1} y={40}>
-          <div className="overflow-hidden pb-4 pt-6">
-            <p className="select-none text-center font-display text-[17.5vw] uppercase leading-[0.78] tracking-[-0.025em] text-black">
+        <Reveal delay={0.1} y={32}>
+          <div className="overflow-hidden pb-4 pt-5 sm:pt-6">
+            <p className="select-none text-center font-display text-[16.5vw] uppercase leading-[0.8] tracking-[-0.025em] text-black sm:text-[17.5vw] sm:leading-[0.78]">
               SHRI VARSHAN
             </p>
           </div>

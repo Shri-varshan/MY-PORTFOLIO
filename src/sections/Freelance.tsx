@@ -54,18 +54,18 @@ export default function Freelance() {
         </div>
 
         {/* Thick crimson framed showcase */}
-        <CurtainReveal direction="up" delay={0.1} className="mt-14">
+        <CurtainReveal direction="up" delay={0.1} className="mt-10 sm:mt-14">
           <a
             href="https://midnight-cravings-app.vercel.app/"
             target="_blank"
             rel="noreferrer"
             data-cursor="view"
-            className="group relative block overflow-hidden border-[10px] border-[#ff0a0a] bg-[#080808] sm:border-[12px]"
+            className="group relative block overflow-hidden border-[6px] border-[#ff0a0a] bg-[#080808] sm:border-[12px]"
           >
             <div className="transition-transform duration-700 ease-out group-hover:scale-[1.02]">
               <MidnightPreview />
             </div>
-            <span className="pointer-events-none absolute bottom-4 right-5 bg-black/85 px-3 py-1 font-mono text-[10px] tracking-[0.25em] text-[#ff0a0a]">
+            <span className="pointer-events-none absolute bottom-2 right-2 bg-black/90 px-2.5 py-1 font-mono text-[9px] tracking-[0.18em] text-[#ff0a0a] sm:bottom-4 sm:right-5 sm:px-3 sm:text-[10px] sm:tracking-[0.25em]">
               LIVE SITE · MIDNIGHT-CRAVINGS-APP.VERCEL.APP
             </span>
           </a>

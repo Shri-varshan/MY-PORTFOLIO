@@ -78,29 +78,28 @@ export default function Contact() {
     }`;
 
   return (
-    <section id="contact" className="grain relative overflow-hidden bg-black py-24 md:py-36">
-      <div className="mx-auto max-w-[1440px] px-6 md:px-12">
-        <div className="grid items-start gap-16 lg:grid-cols-12">
-          {/* Left: Giant stacked crimson headline + rotary telephone image (Screenshot 8) */}
+    <section id="contact" className="grain relative overflow-hidden bg-black py-16 sm:py-24 md:py-32">
+      <div className="mx-auto max-w-[1440px] px-5 sm:px-6 md:px-12">
+        <div className="grid items-start gap-12 lg:grid-cols-12 lg:gap-16">
+          {/* Left: Giant stacked crimson headline + rotary telephone image */}
           <div className="lg:col-span-6">
             <div className="relative">
-              <h2 className="font-display text-[17vw] uppercase leading-[0.82] tracking-[-0.02em] text-[#ff0a0a] sm:text-8xl md:text-[7rem]">
+              <h2 className="font-display text-[14.5vw] uppercase leading-[0.84] tracking-[-0.02em] text-[#ff0a0a] sm:text-8xl md:text-[7rem]">
                 <WordsReveal text="LET'S WORK TOGETHER" />
               </h2>
 
-              {/* Floating crimson-lit rotary phone matching Screenshot 8 */}
+              {/* Crimson-lit rotary phone — visible on mobile and desktop */}
               <motion.div
-                initial={reduced ? { opacity: 1 } : { opacity: 0, scale: 0.9, rotate: -6 }}
+                initial={reduced ? { opacity: 1 } : { opacity: 0, scale: 0.9, rotate: -4 }}
                 whileInView={{ opacity: 1, scale: 1, rotate: 0 }}
-                viewport={{ once: true, margin: '-60px' }}
-                transition={{ duration: 0.85, delay: 0.2, ease: EASE }}
-                className="pointer-events-none mt-6 hidden w-44 sm:block lg:absolute lg:right-6 lg:top-0 lg:mt-0 lg:w-52"
+                viewport={{ once: true, amount: 'some' }}
+                transition={{ duration: 0.8, delay: 0.15, ease: EASE }}
+                className="pointer-events-none mt-5 w-36 sm:w-44 lg:absolute lg:right-6 lg:top-0 lg:mt-0 lg:w-52"
               >
                 <img
                   src="/images/contact-phone.jpg"
                   alt="Vintage crimson rotary telephone"
-                  className="h-auto w-full object-contain mix-blend-lighten"
-                  loading="lazy"
+                  className="block h-auto w-full object-contain mix-blend-lighten"
                 />
               </motion.div>
             </div>

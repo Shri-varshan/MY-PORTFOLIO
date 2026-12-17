@@ -29,15 +29,14 @@ const steps = [
   },
 ];
 
-/** Psycho-style (PROCESS) / HOW I WORK section matching Screenshot 5. */
+/** Psycho-style (PROCESS) / HOW I WORK section. */
 export default function Process() {
   const reduced = useReducedMotion();
 
   return (
-    <section id="process" className="relative overflow-hidden bg-black py-24 md:py-32">
-      <div className="mx-auto max-w-[1440px] px-6 md:px-12">
-        {/* Top split: (PROCESS) + HOW I WORK on left, crimson gothic arch silhouette on right */}
-        <div className="grid items-center gap-10 lg:grid-cols-12">
+    <section id="process" className="relative overflow-hidden bg-black py-16 sm:py-24 md:py-32">
+      <div className="mx-auto max-w-[1440px] px-5 sm:px-6 md:px-12">
+        <div className="grid items-center gap-8 lg:grid-cols-12 lg:gap-10">
           <div className="lg:col-span-7">
             <SectionHeading kicker="PROCESS" title="HOW I WORK" />
             <div className="mt-4 flex items-center gap-4">
@@ -45,9 +44,9 @@ export default function Process() {
                 aria-hidden
                 animate={reduced ? undefined : { scale: [1, 1.4, 1] }}
                 transition={{ duration: 2.2, repeat: Infinity, ease: 'easeInOut' }}
-                className="h-2.5 w-2.5 rounded-full bg-[#ff0a0a] shadow-[0_0_12px_rgba(255,10,10,0.9)]"
+                className="h-2.5 w-2.5 shrink-0 rounded-full bg-[#ff0a0a] shadow-[0_0_12px_rgba(255,10,10,0.9)]"
               />
-              <Reveal delay={0.15} y={16}>
+              <Reveal delay={0.12} y={14}>
                 <p className="max-w-md text-sm leading-relaxed text-zinc-400">
                   From manufacturing ledgers to AI routing and OBD2 streams — every build follows a
                   disciplined four-stage engineering cadence.
@@ -57,13 +56,12 @@ export default function Process() {
           </div>
 
           <div className="flex justify-center lg:col-span-5 lg:justify-end">
-            <CurtainReveal direction="up" delay={0.1}>
-              <div className="relative h-64 w-64 overflow-hidden sm:h-72 sm:w-72">
+            <CurtainReveal direction="up" delay={0.08}>
+              <div className="relative h-56 w-56 overflow-hidden bg-black sm:h-72 sm:w-72">
                 <img
                   src="/images/process-arch.jpg"
                   alt="Crimson gothic archway silhouette"
-                  className="h-full w-full object-cover"
-                  loading="lazy"
+                  className="block h-full w-full object-cover"
                 />
                 <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_center,transparent_40%,#000000_98%)]" />
               </div>
@@ -71,21 +69,22 @@ export default function Process() {
           </div>
         </div>
 
-        {/* Cascading stair-stepped crimson cards matching Screenshot 5 */}
-        <div className="mt-14 grid items-end gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        {/* Cascading stair-stepped crimson cards */}
+        <div className="mt-10 grid items-end gap-4 sm:mt-14 sm:grid-cols-2 lg:grid-cols-4">
           {steps.map((step, i) => (
             <motion.div
               key={step.title}
-              initial={reduced ? { opacity: 1 } : { opacity: 0, y: 60 }}
+              initial={reduced ? { opacity: 1 } : { opacity: 0, y: 36 }}
               whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: '-60px' }}
-              transition={{ duration: 0.75, delay: i * 0.1, ease: EASE }}
+              viewport={{ once: true, amount: 'some' }}
+              transition={{ duration: 0.65, delay: i * 0.08, ease: EASE }}
               whileHover={reduced ? undefined : { y: -8 }}
-              className={`psycho-silk-red group relative flex flex-col justify-between p-7 text-black shadow-[0_18px_50px_rgba(230,0,0,0.18)] transition-shadow duration-300 hover:shadow-[0_24px_65px_rgba(255,10,10,0.35)] ${step.heightClass}`}
+              whileTap={reduced ? undefined : { scale: 0.99 }}
+              className={`psycho-silk-red group relative flex min-h-[200px] flex-col justify-between p-6 text-black shadow-[0_18px_50px_rgba(230,0,0,0.18)] transition-shadow duration-300 hover:shadow-[0_24px_65px_rgba(255,10,10,0.35)] sm:p-7 ${step.heightClass}`}
             >
               <div className="flex items-center justify-between">
                 <step.icon
-                  size={28}
+                  size={26}
                   strokeWidth={1.8}
                   className="text-black transition-transform duration-300 group-hover:scale-110"
                 />
@@ -94,7 +93,7 @@ export default function Process() {
                 </span>
               </div>
 
-              <div className="mt-10">
+              <div className="mt-8 sm:mt-10">
                 <h3 className="font-display text-4xl uppercase leading-none text-black sm:text-5xl">
                   {step.title}
                 </h3>

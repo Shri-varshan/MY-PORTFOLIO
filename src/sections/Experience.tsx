@@ -43,8 +43,8 @@ export default function ExperienceSection() {
   const step = (dir: -1 | 1) => setIdx((i) => (i + dir + milestones.length) % milestones.length);
 
   return (
-    <section id="experience" className="relative bg-black py-24 md:py-32">
-      <div className="mx-auto max-w-[1440px] px-6 md:px-12">
+    <section id="experience" className="relative bg-black py-16 sm:py-24 md:py-32">
+      <div className="mx-auto max-w-[1440px] px-5 sm:px-6 md:px-12">
         <SectionHeading kicker="TRACK RECORD" title="EXPERIENCE & CREDENTIALS" />
 
         {/* Split showcase card matching Screenshot 7 */}

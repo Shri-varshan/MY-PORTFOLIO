@@ -34,8 +34,8 @@ function VisionButton() {
 export default function Beyond() {
   const reduced = useReducedMotion();
   return (
-    <section id="beyond" className="grain relative overflow-hidden border-t border-zinc-900 bg-black py-24 md:py-32">
-      <div className="mx-auto max-w-[1440px] px-6 md:px-12">
+    <section id="beyond" className="grain relative overflow-hidden border-t border-zinc-900 bg-black py-16 sm:py-24 md:py-32">
+      <div className="mx-auto max-w-[1440px] px-5 sm:px-6 md:px-12">
         <SectionHeading kicker="BEYOND THE SCREEN" title="OBSESSION & DIRECTION" />
 
         <div className="mt-14 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">

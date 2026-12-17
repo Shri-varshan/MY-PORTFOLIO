@@ -6,8 +6,8 @@ import type { PortfolioDoc } from '../data/documents';
 /** Documents band: resume + certifications with inline preview/download actions. */
 export default function DocumentsBand({ onOpenDoc }: { onOpenDoc: (doc: PortfolioDoc) => void }) {
   return (
-    <section id="documents" className="relative border-t border-zinc-900 bg-black py-24 md:py-32">
-      <div className="mx-auto max-w-[1440px] px-6 md:px-12">
+    <section id="documents" className="relative border-t border-zinc-900 bg-black py-16 sm:py-24 md:py-32">
+      <div className="mx-auto max-w-[1440px] px-5 sm:px-6 md:px-12">
         <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
           <SectionHeading kicker="DOCUMENTS" title="VERIFIED PAPER TRAIL" />
           <Reveal delay={0.18}>
