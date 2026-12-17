@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
-import { CheckCircle2, Loader2, X, ArrowUpRight, MessageCircle } from 'lucide-react';
+import { CheckCircle2, X, ArrowUpRight, MessageCircle } from 'lucide-react';
 import { CurtainReveal, Reveal, WordsReveal } from '../components/motion-primitives';
 
 const WHATSAPP_NUMBER = '919444468941';
@@ -22,7 +22,6 @@ const buildWhatsAppUrl = (data: { name: string; email: string; scope: string; me
 export default function Contact() {
   const [form, setForm] = useState({ name: '', email: '', scope: '', message: '' });
   const [errors, setErrors] = useState<Partial<typeof form>>({});
-  const [sending, setSending] = useState(false);
   const [feedback, setFeedback] = useState<Feedback>(null);
 
   const validate = () => {
@@ -34,41 +33,18 @@ export default function Contact() {
     return Object.keys(e).length === 0;
   };
 
-  const onSubmit = async (ev: React.FormEvent) => {
+  const onSubmit = (ev: React.FormEvent) => {
     ev.preventDefault();
     if (!validate()) return;
-    setSending(true);
-    setFeedback(null);
 
     const whatsappUrl = buildWhatsAppUrl(form);
-
-    // Best-effort backup in Supabase; WhatsApp launch never blocks on backend availability.
-    try {
-      const payload = {
-        name: form.name,
-        email: form.email,
-        message: form.scope ? `[${form.scope}] ${form.message}` : form.message,
-      };
-      await fetch(`${import.meta.env.VITE_SUPABASE_URL}/functions/v1/send-contact`, {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-          Authorization: `Bearer ${import.meta.env.VITE_SUPABASE_ANON_KEY}`,
-        },
-        body: JSON.stringify(payload),
-      });
-    } catch {
-      // Proceed to WhatsApp handoff even if Supabase logging is unreachable.
-    } finally {
-      window.open(whatsappUrl, '_blank', 'noopener,noreferrer');
-      setFeedback({
-        type: 'success',
-        text: 'Ready to send on WhatsApp (+91 94444 68941). If WhatsApp did not open automatically, click the button below.',
-        whatsappUrl,
-      });
-      setForm({ name: '', email: '', scope: '', message: '' });
-      setSending(false);
-    }
+    window.open(whatsappUrl, '_blank', 'noopener,noreferrer');
+    setFeedback({
+      type: 'success',
+      text: 'Ready to send on WhatsApp (+91 94444 68941). If WhatsApp did not open automatically, click the button below.',
+      whatsappUrl,
+    });
+    setForm({ name: '', email: '', scope: '', message: '' });
   };
 
   const underlineField = (hasError: boolean) =>
@@ -201,18 +177,9 @@ export default function Contact() {
 
                 <button
                   type="submit"
-                  disabled={sending}
-                  className="flex w-full items-center justify-center gap-3 bg-[#ff0a0a] py-4 font-display text-xl tracking-[0.12em] text-black transition-all duration-300 hover:bg-white disabled:cursor-not-allowed disabled:opacity-60"
+                  className="flex w-full items-center justify-center gap-3 bg-[#ff0a0a] py-4 font-display text-xl tracking-[0.12em] text-black transition-all duration-300 hover:bg-white"
                 >
-                  {sending ? (
-                    <>
-                      <Loader2 size={18} className="animate-spin" /> PREPARING WHATSAPP
-                    </>
-                  ) : (
-                    <>
-                      <MessageCircle size={18} /> SEND VIA WHATSAPP
-                    </>
-                  )}
+                  <MessageCircle size={18} /> SEND VIA WHATSAPP
                 </button>
 
                 <AnimatePresence>
