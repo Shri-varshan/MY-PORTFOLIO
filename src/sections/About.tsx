@@ -71,22 +71,19 @@ export default function About() {
         {/* Bold black condensed stats row */}
         <div className="mt-14 grid grid-cols-2 gap-6 border-t-2 border-black/25 pt-10 sm:mt-20 sm:gap-8 sm:pt-12 md:grid-cols-4">
           {stats.map((s, i) => (
-            <motion.div
-              key={s.label}
-              initial={reduced ? { opacity: 1 } : { opacity: 0, y: 24 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, amount: 'some' }}
-              transition={{ duration: 0.6, delay: i * 0.08, ease: EASE }}
-              whileHover={reduced ? undefined : { y: -4 }}
-              className="group"
-            >
-              <div className="font-display text-5xl leading-none text-black transition-colors duration-300 group-hover:text-white sm:text-7xl">
-                {s.value}
-              </div>
-              <div className="mt-2 font-mono text-[10px] font-medium tracking-[0.16em] text-black/80 sm:text-[11px]">
-                {s.label}
-              </div>
-            </motion.div>
+            <Reveal key={s.label} delay={i * 0.08} y={20}>
+              <motion.div
+                whileHover={reduced ? undefined : { y: -4 }}
+                className="group"
+              >
+                <div className="font-display text-5xl leading-none text-black transition-colors duration-300 group-hover:text-white sm:text-7xl">
+                  {s.value}
+                </div>
+                <div className="mt-2 font-mono text-[10px] font-medium tracking-[0.16em] text-black/80 sm:text-[11px]">
+                  {s.label}
+                </div>
+              </motion.div>
+            </Reveal>
           ))}
         </div>
 

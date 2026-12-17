@@ -1,6 +1,6 @@
 import { Compass, PenTool, Code2, Rocket } from 'lucide-react';
 import { motion } from 'framer-motion';
-import { CurtainReveal, EASE, Reveal, SectionHeading, useReducedMotion } from '../components/motion-primitives';
+import { CurtainReveal, Reveal, SectionHeading, useReducedMotion } from '../components/motion-primitives';
 
 const steps = [
   {
@@ -72,36 +72,33 @@ export default function Process() {
         {/* Cascading stair-stepped crimson cards */}
         <div className="mt-10 grid items-end gap-4 sm:mt-14 sm:grid-cols-2 lg:grid-cols-4">
           {steps.map((step, i) => (
-            <motion.div
-              key={step.title}
-              initial={reduced ? { opacity: 1 } : { opacity: 0, y: 36 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, amount: 'some' }}
-              transition={{ duration: 0.65, delay: i * 0.08, ease: EASE }}
-              whileHover={reduced ? undefined : { y: -8 }}
-              whileTap={reduced ? undefined : { scale: 0.99 }}
-              className={`psycho-silk-red group relative flex min-h-[200px] flex-col justify-between p-6 text-black shadow-[0_18px_50px_rgba(230,0,0,0.18)] transition-shadow duration-300 hover:shadow-[0_24px_65px_rgba(255,10,10,0.35)] sm:p-7 ${step.heightClass}`}
-            >
-              <div className="flex items-center justify-between">
-                <step.icon
-                  size={26}
-                  strokeWidth={1.8}
-                  className="text-black transition-transform duration-300 group-hover:scale-110"
-                />
-                <span className="font-mono text-[11px] font-bold tracking-[0.2em] text-black/70">
-                  0{i + 1}
-                </span>
-              </div>
+            <Reveal key={step.title} delay={i * 0.08} y={32} className="h-full">
+              <motion.div
+                whileHover={reduced ? undefined : { y: -8 }}
+                whileTap={reduced ? undefined : { scale: 0.99 }}
+                className={`psycho-silk-red group relative flex min-h-[200px] flex-col justify-between p-6 text-black shadow-[0_18px_50px_rgba(230,0,0,0.18)] transition-shadow duration-300 hover:shadow-[0_24px_65px_rgba(255,10,10,0.35)] sm:p-7 ${step.heightClass}`}
+              >
+                <div className="flex items-center justify-between">
+                  <step.icon
+                    size={26}
+                    strokeWidth={1.8}
+                    className="text-black transition-transform duration-300 group-hover:scale-110"
+                  />
+                  <span className="font-mono text-[11px] font-bold tracking-[0.2em] text-black/70">
+                    0{i + 1}
+                  </span>
+                </div>
 
-              <div className="mt-8 sm:mt-10">
-                <h3 className="font-display text-4xl uppercase leading-none text-black sm:text-5xl">
-                  {step.title}
-                </h3>
-                <p className="mt-3 text-sm font-medium leading-relaxed text-black/85">
-                  {step.text}
-                </p>
-              </div>
-            </motion.div>
+                <div className="mt-8 sm:mt-10">
+                  <h3 className="font-display text-4xl uppercase leading-none text-black sm:text-5xl">
+                    {step.title}
+                  </h3>
+                  <p className="mt-3 text-sm font-medium leading-relaxed text-black/85">
+                    {step.text}
+                  </p>
+                </div>
+              </motion.div>
+            </Reveal>
           ))}
         </div>
       </div>

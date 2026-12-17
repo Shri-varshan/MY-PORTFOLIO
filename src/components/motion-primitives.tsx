@@ -1,10 +1,69 @@
-import { useEffect, useRef, useState, type ReactNode } from 'react';
-import { motion, useInView, useScroll, useSpring, useTransform } from 'framer-motion';
+import { useEffect, useRef, useState, type ReactNode, type RefObject } from 'react';
+import { motion, useScroll, useSpring, useTransform } from 'framer-motion';
 
 export const EASE = [0.22, 1, 0.36, 1] as const;
 
 export const useReducedMotion = () =>
   typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/**
+ * Bulletproof viewport visibility hook for desktop + mobile + DevTools resize.
+ * Triggers via IntersectionObserver AND bounding-rect checks on mount/scroll/resize
+ * so elements inside or above the viewport NEVER stay stuck invisible.
+ */
+export function useRevealInView(ref: RefObject<HTMLElement | null>) {
+  const [shown, setShown] = useState(false);
+
+  useEffect(() => {
+    const el = ref.current;
+    if (!el || shown) return;
+
+    const check = () => {
+      const rect = el.getBoundingClientRect();
+      // Trigger if any part of the element is visible OR already scrolled past above.
+      if (rect.top <= window.innerHeight * 0.98) {
+        setShown(true);
+        return true;
+      }
+      return false;
+    };
+
+    if (check()) return;
+
+    let observer: IntersectionObserver | null = null;
+    if (typeof IntersectionObserver !== 'undefined') {
+      observer = new IntersectionObserver(
+        (entries) => {
+          if (entries.some((e) => e.isIntersecting)) {
+            setShown(true);
+            observer?.disconnect();
+          }
+        },
+        { threshold: 0, rootMargin: '40px 0px' }
+      );
+      observer.observe(el);
+    }
+
+    const onScrollOrResize = () => {
+      if (check()) {
+        window.removeEventListener('scroll', onScrollOrResize);
+        window.removeEventListener('resize', onScrollOrResize);
+        observer?.disconnect();
+      }
+    };
+
+    window.addEventListener('scroll', onScrollOrResize, { passive: true });
+    window.addEventListener('resize', onScrollOrResize, { passive: true });
+
+    return () => {
+      observer?.disconnect();
+      window.removeEventListener('scroll', onScrollOrResize);
+      window.removeEventListener('resize', onScrollOrResize);
+    };
+  }, [ref, shown]);
+
+  return shown;
+}
 
 /** Thin crimson scroll-linked progress indicator fixed to the top edge. */
 export function ScrollProgressBar() {
@@ -21,11 +80,11 @@ export function ScrollProgressBar() {
   );
 }
 
-/** Directional slide + opacity reveal — uses amount: 'some' so tall mobile blocks always trigger. */
+/** Directional slide + fade reveal on scroll. */
 export function Reveal({
   children,
   delay = 0,
-  y = 28,
+  y = 26,
   x = 0,
   className = '',
 }: {
@@ -36,22 +95,22 @@ export function Reveal({
   className?: string;
 }) {
   const ref = useRef<HTMLDivElement>(null);
-  const inView = useInView(ref, { once: true, amount: 'some' });
+  const shown = useRevealInView(ref);
   const reduced = useReducedMotion();
   return (
     <motion.div
       ref={ref}
       className={className}
-      initial={reduced ? { opacity: 1 } : { opacity: 0, y, x }}
-      animate={inView ? { opacity: 1, y: 0, x: 0 } : undefined}
-      transition={{ duration: 0.75, delay, ease: EASE }}
+      initial={reduced ? { opacity: 1 } : { opacity: 0.01, y, x }}
+      animate={shown || reduced ? { opacity: 1, y: 0, x: 0 } : undefined}
+      transition={{ duration: 0.7, delay, ease: EASE }}
     >
       {children}
     </motion.div>
   );
 }
 
-/** Smooth scale + directional entrance for framed images and cards (mobile-safe, no clipPath stalls). */
+/** Smooth scale + directional entrance for framed images and project cards. */
 export function CurtainReveal({
   children,
   delay = 0,
@@ -64,34 +123,34 @@ export function CurtainReveal({
   className?: string;
 }) {
   const ref = useRef<HTMLDivElement>(null);
-  const inView = useInView(ref, { once: true, amount: 'some' });
+  const shown = useRevealInView(ref);
   const reduced = useReducedMotion();
   const initialOffset =
     direction === 'up'
-      ? { y: 36, x: 0 }
+      ? { y: 30, x: 0 }
       : direction === 'down'
-      ? { y: -36, x: 0 }
+      ? { y: -30, x: 0 }
       : direction === 'left'
-      ? { x: -28, y: 0 }
-      : { x: 28, y: 0 };
+      ? { x: -22, y: 0 }
+      : { x: 22, y: 0 };
 
   return (
     <motion.div
       ref={ref}
       className={className}
-      initial={reduced ? { opacity: 1 } : { opacity: 0, scale: 0.96, ...initialOffset }}
-      animate={inView ? { opacity: 1, scale: 1, x: 0, y: 0 } : undefined}
-      transition={{ duration: 0.85, delay, ease: EASE }}
+      initial={reduced ? { opacity: 1 } : { opacity: 0.01, scale: 0.96, ...initialOffset }}
+      animate={shown || reduced ? { opacity: 1, scale: 1, x: 0, y: 0 } : undefined}
+      transition={{ duration: 0.75, delay, ease: EASE }}
     >
       {children}
     </motion.div>
   );
 }
 
-/** Scroll-driven vertical parallax wrapper (disabled on coarse touch devices for silky mobile scrolling). */
+/** Scroll-driven vertical parallax wrapper (disabled on coarse touch devices). */
 export function ScrollParallax({
   children,
-  offset = 36,
+  offset = 32,
   className = '',
 }: {
   children: ReactNode;
@@ -126,7 +185,7 @@ export function WordsReveal({
   accentClass?: string;
 }) {
   const ref = useRef<HTMLSpanElement>(null);
-  const inView = useInView(ref, { once: true, amount: 'some' });
+  const shown = useRevealInView(ref);
   const reduced = useReducedMotion();
   const words = text.split(' ');
   return (
@@ -137,8 +196,8 @@ export function WordsReveal({
             aria-hidden
             className={`inline-block ${accentWords.includes(w.replace(/[.,?]/g, '')) ? accentClass : ''}`}
             initial={reduced ? { opacity: 1 } : { y: '110%', rotate: 1 }}
-            animate={inView ? { y: 0, rotate: 0, opacity: 1 } : undefined}
-            transition={{ duration: 0.72, delay: delay + i * 0.05, ease: EASE }}
+            animate={shown || reduced ? { y: 0, rotate: 0, opacity: 1 } : undefined}
+            transition={{ duration: 0.7, delay: delay + i * 0.045, ease: EASE }}
           >
             {w}
           </motion.span>

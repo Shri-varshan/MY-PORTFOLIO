@@ -1,6 +1,6 @@
 import { motion } from 'framer-motion';
 import { Star } from 'lucide-react';
-import { EASE, Reveal, WordsReveal, useReducedMotion } from '../components/motion-primitives';
+import { Reveal, WordsReveal, useReducedMotion } from '../components/motion-primitives';
 
 /** Psycho-style manifesto / quote band between Hero and About (Screenshot 2 top). */
 export default function Manifesto() {
@@ -10,20 +10,15 @@ export default function Manifesto() {
     <section className="relative overflow-hidden bg-black py-16 sm:py-24 md:py-32">
       <div className="mx-auto max-w-[1100px] px-5 text-center sm:px-6 md:px-10">
         {/* 5 crimson stars */}
-        <div className="flex items-center justify-center gap-2">
-          {Array.from({ length: 5 }).map((_, i) => (
-            <motion.span
-              key={i}
-              initial={reduced ? { opacity: 1 } : { opacity: 0, scale: 0, rotate: -30 }}
-              whileInView={{ opacity: 1, scale: 1, rotate: 0 }}
-              viewport={{ once: true, amount: 'some' }}
-              transition={{ duration: 0.45, delay: i * 0.07, ease: EASE }}
-              className="text-[#ff0a0a]"
-            >
-              <Star size={20} className="fill-[#ff0a0a]" />
-            </motion.span>
-          ))}
-        </div>
+        <Reveal y={14}>
+          <div className="flex items-center justify-center gap-2">
+            {Array.from({ length: 5 }).map((_, i) => (
+              <span key={i} className="text-[#ff0a0a]">
+                <Star size={20} className="fill-[#ff0a0a]" />
+              </span>
+            ))}
+          </div>
+        </Reveal>
 
         {/* Bold centered uppercase condensed manifesto */}
         <h2 className="mt-7 font-display text-[8.5vw] uppercase leading-[0.94] tracking-[0.01em] text-white sm:text-5xl md:text-6xl">

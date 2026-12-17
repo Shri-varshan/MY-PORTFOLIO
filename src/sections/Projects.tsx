@@ -27,8 +27,8 @@ function ProjectRow({ project, flip }: { project: Project; flip: boolean }) {
   const Visual = VISUALS[project.visual];
 
   return (
-    <article id={project.id} className="border-b border-zinc-800/80 py-10 first:border-t md:py-14">
-      <div className="grid items-center gap-7 sm:gap-10 lg:grid-cols-12">
+    <article id={project.id} className="border-b border-zinc-800/80 py-8 first:border-t md:py-14">
+      <div className="grid items-center gap-6 sm:gap-10 lg:grid-cols-12">
         {/* Thick crimson-bordered showcase card */}
         <CurtainReveal direction={flip ? 'right' : 'left'} className={`lg:col-span-7 ${flip ? 'lg:order-2' : ''}`}>
           <div className="relative flex items-center gap-4">

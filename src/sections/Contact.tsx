@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { CheckCircle2, Loader2, X, ArrowUpRight, MessageCircle } from 'lucide-react';
-import { EASE, Reveal, WordsReveal, useReducedMotion } from '../components/motion-primitives';
+import { CurtainReveal, Reveal, WordsReveal } from '../components/motion-primitives';
 
 const WHATSAPP_NUMBER = '919444468941';
 
@@ -24,7 +24,6 @@ export default function Contact() {
   const [errors, setErrors] = useState<Partial<typeof form>>({});
   const [sending, setSending] = useState(false);
   const [feedback, setFeedback] = useState<Feedback>(null);
-  const reduced = useReducedMotion();
 
   const validate = () => {
     const e: Partial<typeof form> = {};
@@ -89,11 +88,9 @@ export default function Contact() {
               </h2>
 
               {/* Crimson-lit rotary phone — visible on mobile and desktop */}
-              <motion.div
-                initial={reduced ? { opacity: 1 } : { opacity: 0, scale: 0.9, rotate: -4 }}
-                whileInView={{ opacity: 1, scale: 1, rotate: 0 }}
-                viewport={{ once: true, amount: 'some' }}
-                transition={{ duration: 0.8, delay: 0.15, ease: EASE }}
+              <CurtainReveal
+                direction="up"
+                delay={0.12}
                 className="pointer-events-none mt-5 w-36 sm:w-44 lg:absolute lg:right-6 lg:top-0 lg:mt-0 lg:w-52"
               >
                 <img
@@ -101,7 +98,7 @@ export default function Contact() {
                   alt="Vintage crimson rotary telephone"
                   className="block h-auto w-full object-contain mix-blend-lighten"
                 />
-              </motion.div>
+              </CurtainReveal>
             </div>
 
             <Reveal delay={0.18}>
